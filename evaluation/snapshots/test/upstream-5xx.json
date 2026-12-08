@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "origin": "synthetic-snapshot (not a live measurement)",
+  "input": {
+    "request": {
+      "service": "orders",
+      "start": "2026-11-20T19:57:00+00:00",
+      "end": "2026-11-20T20:00:00+00:00",
+      "mode": "rules"
+    },
+    "evidence": [
+      {
+        "id": "E001",
+        "kind": "metrics",
+        "source": "snapshot:Prometheus",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": {
+          "window_seconds": 60,
+          "services": {
+            "orders": {
+              "requests": 400,
+              "errors": 260.0,
+              "error_rate": 0.65,
+              "p95": 0.09
+            },
+            "payments": {
+              "requests": 400,
+              "error_rate": 0.65,
+              "p95": 0.09
+            },
+            "provider": {
+              "requests": 400,
+              "error_rate": 0.65,
+              "p95": 0.09
+            }
+          },
+          "missing": []
+        }
+      },
+      {
+        "id": "E002",
+        "kind": "dependencies",
+        "source": "versioned topology",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": {
+          "orders": [
+            "payments"
+          ],
+          "payments": [
+            "provider"
+          ],
+          "provider": []
+        }
+      },
+      {
+        "id": "E003",
+        "kind": "logs",
+        "source": "snapshot:Loki:payments",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": [
+          {
+            "message": "dependency_error path=/primary/charge upstream_status=503"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "conclusion": "dependency_degradation",
+    "components": [
+      "provider",
+      "payments"
+    ],
+    "action": "switch_provider",
+    "hypothesis_keywords": [
+      "5xx",
+      "503",
+      "erro"
+    ]
+  }
+}

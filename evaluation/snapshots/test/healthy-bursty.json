@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "origin": "synthetic-snapshot (not a live measurement)",
+  "input": {
+    "request": {
+      "service": "orders",
+      "start": "2026-11-20T19:57:00+00:00",
+      "end": "2026-11-20T20:00:00+00:00",
+      "mode": "rules"
+    },
+    "evidence": [
+      {
+        "id": "E001",
+        "kind": "metrics",
+        "source": "snapshot:Prometheus",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": {
+          "window_seconds": 60,
+          "services": {
+            "orders": {
+              "requests": 380,
+              "errors": 0,
+              "error_rate": 0,
+              "p95": 0.2
+            },
+            "payments": {
+              "requests": 150,
+              "error_rate": 0,
+              "p95": 0.08
+            },
+            "provider": {
+              "requests": 150,
+              "error_rate": 0,
+              "p95": 0.08
+            }
+          },
+          "missing": []
+        }
+      },
+      {
+        "id": "E002",
+        "kind": "dependencies",
+        "source": "versioned topology",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": {
+          "orders": [
+            "payments"
+          ],
+          "payments": [
+            "provider"
+          ],
+          "provider": []
+        }
+      },
+      {
+        "id": "E003",
+        "kind": "logs",
+        "source": "snapshot:Loki:payments",
+        "observed_at": "2026-11-20T20:00:00+00:00",
+        "content": []
+      }
+    ]
+  },
+  "expected": {
+    "conclusion": "healthy",
+    "components": [],
+    "action": "none",
+    "hypothesis_keywords": []
+  }
+}

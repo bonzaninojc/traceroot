@@ -1,0 +1,39 @@
+prometheus.scrape "java" {
+  targets = [
+    {"__address__" = "orders:8080"},
+    {"__address__" = "payments:8080"},
+    {"__address__" = "provider:8080"},
+  ]
+  metrics_path = "/actuator/prometheus"
+  scrape_interval = "5s"
+  scrape_timeout = "2s"
+  forward_to = [prometheus.remote_write.local.receiver]
+}
+prometheus.remote_write "local" {
+  endpoint { url = "http://prometheus:9090/api/v1/write" }
+}
+loki.source.file "java" {
+  targets = [
+    {"__path__" = "/var/log/traceroot/orders.json", "service" = "orders"},
+    {"__path__" = "/var/log/traceroot/payments.json", "service" = "payments"},
+    {"__path__" = "/var/log/traceroot/provider.json", "service" = "provider"},
+  ]
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint { url = "http://loki:3100/loki/api/v1/push" }
+}
+otelcol.receiver.otlp "java" {
+  http { endpoint = "0.0.0.0:4318" }
+  output { traces = [otelcol.processor.batch.java.input] }
+}
+otelcol.processor.batch "java" {
+  timeout = "1s"
+  output { traces = [otelcol.exporter.otlp.tempo.input] }
+}
+otelcol.exporter.otlp "tempo" {
+  client {
+    endpoint = "tempo:4317"
+    tls { insecure = true }
+  }
+}

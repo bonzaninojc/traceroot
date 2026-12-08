@@ -1,0 +1,33 @@
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'http_server_requests_seconds_count{service="orders",uri="/orders",status="201"}'
+        values: '0+20x24'
+      - series: 'http_server_requests_seconds_count{service="orders",uri="/orders",status="502"}'
+        values: '0+10x24'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: OrdersHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: 'Pedidos apresenta mais de 20% de erros; investigar dependências.'
+  - interval: 5s
+    input_series:
+      - series: 'http_server_requests_seconds_count{service="orders",uri="/orders",status="502"}'
+        values: '0 1+0x23'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: OrdersHighErrorRate
+        exp_alerts: []
+  - interval: 5s
+    input_series:
+      - series: 'http_server_requests_seconds_count{service="orders",uri="/orders",status="201"}'
+        values: '0+20x24'
+    alert_rule_test:
+      - eval_time: 40s
+        alertname: OrdersHighErrorRate
+        exp_alerts: []

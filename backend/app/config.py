@@ -1,0 +1,45 @@
+"""Configuração explícita. Integrações externas exigem modo e autorização."""
+import os
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Settings:
+    database_url: str = os.getenv("DATABASE_URL", "sqlite:///./traceroot.db")
+    llm_mode: str = os.getenv("LLM_MODE", "ollama")
+    ollama_url: str = os.getenv("OLLAMA_URL", "http://host.docker.internal:11434")
+    ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:14b")
+    api_key: str = os.getenv("TRACEROOT_API_KEY", "traceroot-local-api")
+    executor_url: str = os.getenv("EXECUTOR_URL", "http://executor:8090")
+    executor_key: str = os.getenv("LAB_API_KEY", "traceroot-local-lab")
+    prometheus_url: str = os.getenv("PROMETHEUS_URL", "http://prometheus:9090")
+    loki_url: str = os.getenv("LOKI_URL", "http://loki:3100")
+    tempo_url: str = os.getenv("TEMPO_URL", "http://tempo:3200")
+    telegram_mode: str = os.getenv("TELEGRAM_MODE", "local")
+    telegram_token: str = os.getenv("TELEGRAM_BOT_TOKEN", "")
+    telegram_user: str = os.getenv("TELEGRAM_USER_ID", "local-operator")
+    telegram_chat: str = os.getenv("TELEGRAM_CHAT_ID", "local-chat")
+    jira_mode: str = os.getenv("JIRA_MODE", "local")
+    jira_url: str = os.getenv("JIRA_URL", "")
+    jira_email: str = os.getenv("JIRA_EMAIL", "")
+    jira_token: str = os.getenv("JIRA_API_TOKEN", "")
+    jira_project: str = os.getenv("JIRA_PROJECT", "")
+    jira_issue_type: str = os.getenv("JIRA_ISSUE_TYPE", "Task")
+    jira_transitions: str = os.getenv("JIRA_TRANSITIONS", "{}")
+    jira_status_map: str = os.getenv("JIRA_STATUS_MAP", "{}")
+    external_writes: bool = os.getenv("ALLOW_EXTERNAL_WRITES", "false").lower() == "true"
+    max_calls: int = int(os.getenv("MAX_TOOL_CALLS", "12"))
+    max_logs: int = int(os.getenv("MAX_LOG_LINES", "12"))
+    max_traces: int = int(os.getenv("MAX_TRACE_RESULTS", "3"))
+    max_context: int = int(os.getenv("MAX_CONTEXT_CHARS", "18000"))
+    max_seconds: int = int(os.getenv("MAX_INVESTIGATION_SECONDS", "180"))
+    max_output_tokens: int = int(os.getenv("MAX_OUTPUT_TOKENS", "1800"))
+    approval_ttl: int = int(os.getenv("APPROVAL_TTL_SECONDS", "600"))
+    observe_seconds: int = int(os.getenv("OBSERVATION_SECONDS", "75"))
+    min_requests: int = int(os.getenv("RECOVERY_MIN_REQUESTS", "10"))
+    recovery_error_rate: float = float(os.getenv("RECOVERY_MAX_ERROR_RATE", "0.05"))
+    recovery_p95: float = float(os.getenv("RECOVERY_MAX_P95_SECONDS", "0.5"))
+    detector_enabled: bool = os.getenv("DETECTOR_ENABLED", "true").lower() == "true"
+    input_price: float = float(os.getenv("INPUT_PRICE_PER_MILLION", "0"))
+    output_price: float = float(os.getenv("OUTPUT_PRICE_PER_MILLION", "0"))
+
+settings = Settings()

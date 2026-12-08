@@ -1,0 +1,17 @@
+.env
+.runtime/
+**/target/
+__pycache__/
+.DS_Store
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+.pytest_cache/
+*.db
+
+# Página de apresentação é código-fonte, não build
+!showcase/dist/
+showcase/.openai/
+.env.*
+!.env.example
+.ruff_cache/

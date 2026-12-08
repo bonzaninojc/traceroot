@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="Conheça o TraceRoot. Um agente de IA que reúne métricas, logs e traces para investigar incidentes, propor ações e verificar a recuperação, com aprovação humana.">
+  <meta property="og:title" content="TraceRoot — cada sinal conta."><meta property="og:description" content="Do primeiro alerta à próxima decisão. Conheça um novo fluxo de investigação com IA e controle humano."><meta property="og:type" content="website">
+  <title>TraceRoot — do sinal à decisão</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./story.css"><script src="./app.js" defer></script><script src="./story.js" defer></script>
+</head>
+<body>
+<svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-root" viewBox="0 0 24 24"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="17" cy="18" r="3"/><path d="M7 14V7a1 1 0 0 1 1-1h6M17 9v6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6m-5 2 2-16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4Z"/><path d="m10 14 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="TraceRoot, início"><span class="brand-mark"><svg><use href="#i-root"/></svg></span>TraceRoot<span class="brand-period">.</span></a>
+    <div class="nav-links"><a href="#visao">A proposta</a><a href="#fluxo">O fluxo</a><a href="#integracoes">As conexões</a></div>
+    <a class="button nav-demo" href="#demonstracao">Demonstração</a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="hero" id="inicio">
+  <div class="hero-copy wrap">
+    <p class="eyebrow hero-kicker"><span class="small-line"></span> OBSERVABILIDADE ENCONTRA INTELIGÊNCIA</p>
+    <h1><span>Cada sinal conta.</span><span class="soft-heading">Cada decisão também.</span></h1>
+    <p class="hero-description">Um agente de IA para conectar o que aconteceu<br class="desktop-break"> ao que fazer a seguir. Com você no controle.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#fluxo">Explore o fluxo</a><a class="text-button" href="#demonstracao"><span class="play-ring"><svg><use href="#i-play"/></svg></span> Simular incidente</a></div>
+  </div>
+  <div class="hero-system" aria-label="Métricas, logs e traces se conectam ao agente TraceRoot, que propõe uma ação para aprovação humana.">
+    <div class="system-grid"></div>
+    <svg class="system-wires" viewBox="0 0 1100 370" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="wire" d="M230 122H335Q375 122 375 163V185H441M230 252H335Q375 252 375 210V185M660 185H733Q770 185 770 145V123H858M660 185H733Q770 185 770 225V254H858"/><path class="wire-trace" d="M230 122H335Q375 122 375 163V185H660H733Q770 185 770 145V123H858"/></svg>
+    <div class="signal-card signal-metrics"><span class="mini-icon"><svg><use href="#i-signal"/></svg></span><div><strong>Métricas</strong><span>O impacto em números.</span></div><svg class="tiny-wave" viewBox="0 0 70 25" aria-hidden="true"><path d="M0 18h12l5-4 5 3 7-14 8 19 7-9 6 5h20"/></svg></div>
+    <div class="signal-card signal-evidence"><span class="mini-icon"><svg><use href="#i-layers"/></svg></span><div><strong>Logs + traces</strong><span>O contexto por trás do sinal.</span></div></div>
+    <div class="core-wrap"><div class="core-shadow"></div><div class="core" id="hero-core"><div class="core-ring"></div><svg class="core-mark"><use href="#i-root"/></svg><span class="core-name">TraceRoot</span><span class="core-caption">INTELIGÊNCIA EM CONTEXTO</span><div class="core-light"></div></div></div>
+    <div class="signal-card signal-agent"><span class="mini-icon mint"><svg><use href="#i-search"/></svg></span><div><strong>Hipóteses com evidências</strong><span>Investigar. Correlacionar. Propor.</span></div></div>
+    <div class="signal-card signal-human"><span class="mini-icon mint"><svg><use href="#i-shield"/></svg></span><div><strong>A decisão continua sua.</strong><span>Aprovação antes da execução.</span></div><span class="human-check"><svg><use href="#i-check"/></svg></span></div>
+    <div class="system-caption"><span class="status-bead"></span> Um fluxo conectado. Do primeiro sinal à recuperação.</div>
+  </div>
+  <div class="technology-strip wrap"><span>CONSTRUÍDO COM</span><div>Java <span class="tech-divider">/</span> Spring Boot</div><div>Ollama <span class="tech-divider">+</span> LangGraph</div><div>Prometheus</div><div>Jira <span class="tech-divider">+</span> Telegram</div></div>
+</section>
+<section class="scroll-story" id="visao" aria-label="Do alerta à recuperação">
+  <div class="story-stage">
+    <div class="story-ambient" aria-hidden="true"><div class="story-halo"></div><div class="story-orbit"></div></div>
+    <div class="story-shell">
+      <div class="story-scenes">
+        <article class="story-scene">
+          <div class="story-copy"><p class="story-label">Detecção</p><h2>A falha deixa sinais.</h2><p>Quando os pedidos começam a falhar, as métricas do Prometheus colocam o incidente na fila.</p></div>
+          <div class="story-art story-art-alert">
+            <div class="story-art-grid" aria-hidden="true"></div>
+            <div class="story-object" aria-hidden="true"><svg><use href="#i-signal"/></svg></div>
+            <div class="story-chip story-chip-top"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-signal"/></svg></span>
+              <div><small>Prometheus</small><strong>Taxa de erros em alta</strong><span class="story-chip-context">Pedidos · erros acima do limiar</span></div></div>
+            <div class="story-chip story-chip-bottom"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>
+              <div><small>Jira · To Do</small><strong>Incidente registrado</strong><span class="story-chip-context">Investigação na fila</span></div></div>
+          </div>
+        </article>
+        <article class="story-scene">
+          <div class="story-copy"><p class="story-label">Investigação</p><h2>Os sinais ganham contexto.</h2><p>O agente cruza métricas, logs e traces. Se os sinais sugerem um timeout no provedor, ele mostra quais evidências sustentam essa hipótese.</p></div>
+          <div class="story-art story-art-agent">
+            <div class="story-art-grid" aria-hidden="true"></div>
+            <div class="story-object" aria-hidden="true"><svg><use href="#i-root"/></svg></div>
+            <div class="story-chip story-chip-top"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
+              <div><small>Hipótese do agente</small><strong>Timeout no provedor</strong><span class="story-chip-context">Pedidos → Pagamentos → Provedor</span></div></div>
+            <div class="story-chip story-chip-bottom"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>
+              <div><small>Fontes consultadas</small><strong>Métricas, logs e traces</strong><span class="story-chip-context">Prometheus · Loki · Tempo</span></div></div>
+          </div>
+        </article>
+        <article class="story-scene">
+          <div class="story-copy"><p class="story-label">Decisão e recuperação</p><h2>A decisão é sua.</h2><p>Você pode aprovar a troca no Telegram. Depois da execução, o TraceRoot verifica os erros e a latência e atualiza o card no Jira.</p></div>
+          <div class="story-art story-art-action">
+            <div class="story-art-grid" aria-hidden="true"></div>
+            <div class="story-object" aria-hidden="true"><svg><use href="#i-shield"/></svg></div>
+            <div class="story-chip story-chip-top"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-send"/></svg></span>
+              <div><small>Telegram</small><strong>Troca de provedor aprovada</strong><span class="story-chip-context">Principal para alternativo</span></div></div>
+            <div class="story-chip story-chip-bottom"><span class="story-chip-icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <div><small>Jira · Done</small><strong>Recuperação observada</strong><span class="story-chip-context">Erros e latência reavaliados</span></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="story-rail" aria-hidden="true"><span>Detectar</span><span>Investigar</span><span>Decidir</span></div>
+    </div>
+  </div>
+</section>
+<section class="flow-section" id="fluxo">
+  <div class="wrap">
+    <div class="flow-heading reveal"><div><p class="section-kicker">INTELIGÊNCIA QUE EXPLICA O CAMINHO.</p><h2>Do sinal à decisão.<br> <span>Sem perder o fio.</span></h2></div><p>Acompanhe uma investigação.<br> Entenda o papel do agente.<br> Experimente o seu.</p></div>
+    <div class="flow-demo reveal">
+      <div class="flow-steps" role="tablist" aria-label="Etapas da demonstração">
+        <button role="tab" aria-selected="true" aria-controls="flow-panel" id="step-0" data-step="0"><svg><use href="#i-signal"/></svg><span>Detectar</span></button>
+        <button role="tab" aria-selected="false" aria-controls="flow-panel" id="step-1" data-step="1" tabindex="-1"><svg><use href="#i-search"/></svg><span>Investigar</span></button>
+        <button role="tab" aria-selected="false" aria-controls="flow-panel" id="step-2" data-step="2" tabindex="-1"><svg><use href="#i-shield"/></svg><span>Decidir</span></button>
+        <button role="tab" aria-selected="false" aria-controls="flow-panel" id="step-3" data-step="3" tabindex="-1"><svg><use href="#i-code"/></svg><span>Agir</span></button>
+        <button role="tab" aria-selected="false" aria-controls="flow-panel" id="step-4" data-step="4" tabindex="-1"><svg><use href="#i-check"/></svg><span>Verificar</span></button>
+      </div>
+      <div class="flow-panel" id="flow-panel" role="tabpanel" aria-labelledby="step-0" tabindex="0">
+        <div class="flow-panel-copy"><p class="demo-overline" id="demo-label">UM SINAL QUE MERECE ATENÇÃO</p><h3 id="demo-title">Os pedidos começaram<br> a falhar.</h3><p id="demo-description">Uma regra do Prometheus identifica a degradação. O incidente é registrado e a investigação entra em movimento.</p><div class="demo-note"><svg><use href="#i-clock"/></svg><span id="demo-note">A detecção inicia o fluxo automaticamente.</span></div></div>
+        <div class="demo-visual" id="demo-visual" aria-live="polite"></div>
+      </div>
+      <div class="demo-footer"><span>Exemplo interativo · nenhuma ação real é executada</span><button class="demo-control" id="play-flow"><svg><use href="#i-play"/></svg><span>Reproduzir fluxo</span></button></div>
+    </div>
+    <div class="flow-footnote"><svg><use href="#i-shield"/></svg><p>O agente investiga e propõe. A autorização para executar continua sendo humana.</p></div>
+  </div>
+</section>
+<section class="evidence-section section-space wrap" id="contexto">
+  <div class="section-heading reveal"><p class="section-kicker">UM AGENTE. MAIS CONTEXTO.</p><h2>Juntos, os sinais<br> <span class="muted">contam outra história.</span></h2></div>
+  <div class="evidence-layout reveal">
+    <div class="evidence-copy"><div class="evidence-tabs" role="tablist" aria-label="Fontes de evidência"><button role="tab" aria-selected="true" data-evidence="0">Métricas</button><button role="tab" aria-selected="false" data-evidence="1" tabindex="-1">Logs</button><button role="tab" aria-selected="false" data-evidence="2" tabindex="-1">Traces</button></div><h3 id="evidence-title">O tamanho do impacto.</h3><p id="evidence-description">Volume de pedidos, taxa de erros e tempo de resposta. As métricas ajudam a distinguir uma degradação de uma impressão.</p><p class="small-callout"><svg><use href="#i-root"/></svg> O agente consulta as fontes e conecta as evidências.</p></div>
+    <div class="evidence-art" id="evidence-art"><div class="evidence-art-header"><span id="evidence-source">Prometheus</span><span>FONTE DE EVIDÊNCIA</span></div><div id="evidence-content"></div><div class="evidence-art-footer"><span class="evidence-id">E001</span><span>Uma hipótese precisa ter de onde partir.</span></div></div>
+  </div>
+</section>
+<section class="integrations-section" id="integracoes">
+  <div class="wrap section-space">
+    <div class="section-heading reveal"><p class="section-kicker">O FLUXO NÃO TERMINA EM MAIS UMA ABA.</p><h2>Onde você decide.<br> <span class="muted">Onde o trabalho acontece.</span></h2></div>
+    <div class="integration-grid">
+      <article class="integration-card telegram-card reveal"><div class="integration-title"><span class="app-icon telegram-icon"><svg><use href="#i-send"/></svg></span><span>Telegram</span><span class="integration-category">APROVAÇÃO</span></div><h3>A próxima ação.<br> Na sua conversa.</h3><p>Receba o contexto, revise a proposta e decida.<br> Os detalhes técnicos ficam a um toque.</p><div class="chat-preview"><div class="chat-header"><span class="bot-avatar"><svg><use href="#i-root"/></svg></span><div><strong>TraceRoot</strong><span>agente de investigação</span></div><span class="chat-time">agora</span></div><div class="chat-bubble"><strong>Uma decisão precisa de você.</strong><p>Os pedidos estão apresentando falhas. A proposta é trocar o provedor principal pelo alternativo.</p><div class="chat-impact"><span>Efeito esperado</span><strong>Reduzir erros e latência.</strong></div><button class="technical-button" id="open-technical"><svg><use href="#i-code"/></svg> Detalhes técnicos</button></div><span class="illustrative-label">Prévia ilustrativa da mensagem.</span></div></article>
+      <article class="integration-card jira-card reveal"><div class="integration-title"><span class="app-icon jira-icon"><svg><use href="#i-layers"/></svg></span><span>Jira</span><span class="integration-category">ACOMPANHAMENTO</span></div><h3>O card se move.<br> O contexto fica.</h3><p>O estado do incidente acompanha a esteira.<br> Resumo humano. Histórico técnico preservado.</p><div class="board-preview"><div class="board-title"><span>Incidentes</span><button id="move-card" aria-label="Demonstrar movimentação do card"><svg><use href="#i-play"/></svg> Ver esteira</button></div><div class="board-columns"><div><span>To Do</span></div><div><span>In Progress</span></div><div><span>In Review</span></div><div><span>Done</span></div></div><div class="board-card" id="board-card"><span class="board-issue">TR · EXEMPLO</span><strong>Degradação no fluxo de pedidos</strong><span class="board-state" id="board-state">Investigação em andamento</span><div class="board-card-bottom"><span class="paperclip">⌘</span><span>evidências.txt</span><span class="board-avatar">TR</span></div></div></div><span class="illustrative-label">Visualização ilustrativa da sincronização.</span></article>
+    </div>
+  </div>
+</section>
+<section class="replay-section" id="demonstracao" aria-labelledby="replay-heading">
+  <div class="wrap">
+    <div class="replay-intro reveal">
+      <p class="section-kicker">DEMONSTRAÇÃO INTERATIVA</p>
+      <h2 id="replay-heading">O incidente começa.<br> <span>Você decide como agir.</span></h2>
+      <p>Escolha um cenário e acompanhe o agente, da detecção ao resultado. Compare o que acontece quando você aprova ou rejeita a proposta.</p>
+    </div>
+    <div class="replay-console reveal" id="replay-console">
+      <div class="replay-toolbar">
+        <div><span class="replay-logo" aria-hidden="true"><svg><use href="#i-root"/></svg></span><div><strong>TraceRoot</strong><small>Console de demonstração</small></div></div>
+        <label>Cenário <select id="replay-scenario"><option value="errors">Falhas no provedor</option><option value="latency">Lentidão e timeout</option></select></label>
+      </div>
+      <div class="replay-stages" aria-label="Etapas do incidente">
+        <ol><li>Detecção</li><li>Investigação</li><li>Aprovação</li><li>Execução</li><li>Verificação</li></ol>
+        <span aria-hidden="true" class="replay-progress"><i></i></span>
+      </div>
+      <div class="replay-content">
+        <div class="replay-case">
+          <div class="replay-kpis" aria-label="Métricas ilustrativas de pedidos">
+            <div><span>Pedidos/min</span><strong id="replay-volume">280</strong></div>
+            <div><span>Taxa de erros</span><strong id="replay-errors">0%</strong></div>
+            <div><span>Latência p95</span><strong id="replay-latency">180 ms</strong></div>
+          </div>
+          <div class="replay-graph" aria-hidden="true">
+            <span>SINAIS DE PEDIDOS</span>
+            <div class="replay-chart">
+              <svg viewBox="0 0 480 108" preserveAspectRatio="none">
+                <path class="grid-lines" d="M0 24H480M0 53H480M0 81H480"/>
+                <path class="chart-signal" pathLength="1" d="M0 81 L35 76 L66 80 L95 73 L125 79 L156 72 L189 76 L218 69 L253 74 L283 68 L315 74 L351 68 L380 73 L410 66 L445 70 L480 66"/>
+              </svg>
+            </div>
+          </div>
+          <div class="replay-state" aria-live="polite" aria-atomic="true"></div>
+          <div class="replay-actions"><button type="button" class="replay-primary" id="replay-next">Iniciar simulação</button><button type="button" class="replay-secondary" id="replay-reject" hidden>Rejeitar</button><button type="button" class="replay-secondary" id="replay-reset" hidden>Reiniciar</button></div>
+        </div>
+        <aside class="replay-context">
+          <div class="replay-jira"><span class="replay-context-label"><svg><use href="#i-layers"/></svg> Jira</span><strong id="replay-jira">Aguardando alerta</strong></div>
+          <div class="replay-evidence">
+            <span class="replay-context-label"><svg><use href="#i-search"/></svg> Evidências do agente</span>
+            <p id="replay-empty">As fontes vão aparecer à medida que a investigação avançar.</p>
+            <div id="replay-evidence-list" hidden>
+              <details><summary>Métricas <span>Prometheus</span></summary><p id="replay-metric"></p></details>
+              <details><summary>Logs <span>Loki</span></summary><p id="replay-log"></p></details>
+              <details><summary>Trace <span>Tempo</span></summary><p id="replay-trace"></p></details>
+            </div>
+          </div>
+          <details id="replay-postmortem" hidden><summary>Rascunho de post-mortem</summary><p>Impacto: falhas em pedidos. Mitigação: troca do provedor de pagamentos. Próximo passo: revisar os limites de timeout e confirmar a causa com a equipe responsável.</p></details>
+          <div class="replay-events"><span class="replay-context-label"><svg><use href="#i-clock"/></svg> Linha do tempo</span><ol id="replay-events"></ol></div>
+        </aside>
+      </div>
+      <p class="replay-disclaimer">Dados e ações simulados para demonstrar o fluxo.</p>
+    </div>
+  </div>
+</section>
+<section class="architecture-section" id="arquitetura"><div class="wrap section-space"><div class="architecture-top reveal"><p class="section-kicker">POR DENTRO DO TRACEROOT.</p><h2>Feito para investigar.<br> <span class="muted">Projetado para explicar.</span></h2><p>Um agente, ferramentas de leitura e um fluxo explícito.<br> Sem esconder a evidência por trás da resposta.</p></div><div class="architecture-grid reveal"><div class="architecture-item"><span class="architecture-number">01 / APLICAÇÃO</span><h3>Microsserviços Java.</h3><p>Pedidos, pagamentos e provedor formam o caminho da requisição.</p><div class="stack-chips"><span>Java 21</span><span>Spring Boot</span></div></div><div class="architecture-item"><span class="architecture-number">02 / INTELIGÊNCIA</span><h3>IA local. Fluxo explícito.</h3><p>O LangGraph organiza a investigação. O Ollama executa o modelo localmente.</p><div class="stack-chips"><span>LangGraph</span><span>Ollama</span><span>FastAPI</span></div></div><div class="architecture-item"><span class="architecture-number">03 / EVIDÊNCIA</span><h3>Sinais que se conectam.</h3><p>Métricas, logs e traces alimentam a análise e ficam disponíveis para revisão.</p><div class="stack-chips"><span>Prometheus</span><span>Loki</span><span>Tempo</span></div></div></div></div></section>
+<section class="questions-section section-space wrap"><div class="questions-heading reveal"><p class="section-kicker">MAIS CLAREZA.</p><h2>As perguntas<br> importantes.</h2></div><div class="questions reveal"><details><summary>O agente executa ações por conta própria?<svg><use href="#i-plus"/></svg></summary><p>O TraceRoot detecta degradações e investiga automaticamente. Quando propõe uma intervenção, a execução exige aprovação humana de uma proposta específica. As condições atuais são revalidadas antes da ação.</p></details><details><summary>Como sei de onde veio uma conclusão?<svg><use href="#i-plus"/></svg></summary><p>As hipóteses referenciam evidências coletadas. O painel permite consultar essas fontes, os dados ausentes e a cronologia. O Jira recebe um resumo legível e um anexo técnico. Uma referência válida apoia a revisão, mas não comprova uma causa.</p></details><details><summary>Recuperação observada significa causa confirmada?<svg><use href="#i-plus"/></svg></summary><p>Não. A recuperação indica que as métricas melhoraram após a ação, com volume e rota verificados. Isso não confirma, por si só, a causa raiz. Quando faltam dados, o resultado permanece inconclusivo ou segue para revisão.</p></details><details><summary>O que está sendo mostrado nesta página?<svg><use href="#i-plus"/></svg></summary><p>As interações usam exemplos ilustrativos do fluxo do projeto. Você pode explorar as evidências, aprovar ou rejeitar uma proposta e acompanhar o resultado simulado.</p></details></div></section>
+<section class="closing-section"><div class="wrap"><span class="closing-mark"><svg><use href="#i-root"/></svg></span><p class="section-kicker reveal">TRACEROOT</p><h2 class="reveal">Inteligência para investigar.<br> <span class="muted">Clareza para decidir.</span></h2><a class="button button-dark reveal" href="#demonstracao">Experimente o TraceRoot</a></div></section>
+</main>
+<footer class="site-footer wrap"><a class="brand" href="#inicio"><svg><use href="#i-root"/></svg>TraceRoot.</a><span>Do primeiro sinal à próxima decisão.</span><a href="#arquitetura">Tecnologia com propósito.</a></footer>
+<dialog class="technical-dialog" id="technical-dialog" aria-labelledby="technical-title"><button class="dialog-close" id="close-technical" aria-label="Fechar detalhes técnicos"><svg><use href="#i-close"/></svg></button><span class="dialog-icon"><svg><use href="#i-code"/></svg></span><p class="section-kicker">PRÉVIA ILUSTRATIVA</p><h2 id="technical-title">O detalhe também importa.</h2><p>Uma proposta explicita o que será feito e sob quais condições. A autorização vale para essa versão.</p><dl><div><dt>Ação</dt><dd><code>switch_provider</code></dd></div><div><dt>Serviço</dt><dd>Pagamentos</dd></div><div><dt>Rota</dt><dd>Principal → alternativo</dd></div><div><dt>Escopo</dt><dd>Laboratório local</dd></div><div><dt>Pré-condições</dt><dd>Rota esperada, dados suficientes, degradação atual e proposta válida.</dd></div><div><dt>Reversão</dt><dd>Nova proposta e nova aprovação.</dd></div></dl><div class="technical-notice"><svg><use href="#i-shield"/></svg>Esta é uma explicação interativa. Nenhuma ação será executada.</div></dialog>
+</body></html>

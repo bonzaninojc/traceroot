@@ -1,0 +1,210 @@
+name: traceroot
+x-java: &java
+  restart: unless-stopped
+  mem_limit: 640m
+  environment: &telemetry
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
+    OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+    OTEL_METRICS_EXPORTER: none
+    OTEL_LOGS_EXPORTER: none
+    OTEL_TRACES_SAMPLER: always_on
+    OTEL_INSTRUMENTATION_MICROMETER_ENABLED: "false"
+  depends_on:
+    alloy:
+      condition: service_started
+  networks: [lab, telemetry]
+services:
+  orders:
+    image: traceroot/orders:0.1.0
+    <<: *java
+    build:
+      context: .
+      dockerfile: services/java/Dockerfile
+      args: {SERVICE: orders}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: orders
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["logs:/var/log/traceroot"]
+  payments:
+    image: traceroot/payments:0.1.0
+    <<: *java
+    build:
+      context: .
+      dockerfile: services/java/Dockerfile
+      args: {SERVICE: payments}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: payments
+      LAB_API_KEY: ${LAB_API_KEY:-traceroot-local-lab}
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: ["logs:/var/log/traceroot"]
+  provider:
+    image: traceroot/provider:0.1.0
+    <<: *java
+    build:
+      context: .
+      dockerfile: services/java/Dockerfile
+      args: {SERVICE: provider}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: provider
+    ports: ["127.0.0.1:8083:8080"]
+    volumes:
+      - logs:/var/log/traceroot
+      - ./.runtime/control:/lab/control:ro
+  alloy:
+    image: grafana/alloy:v1.11.2
+    command: [run, --storage.path=/var/lib/alloy/data, /etc/alloy/config.alloy]
+    volumes:
+      - ./infra/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - logs:/var/log/traceroot:ro
+      - alloy-data:/var/lib/alloy/data
+    networks: [telemetry]
+    mem_limit: 384m
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    command: [--config.file=/etc/prometheus/prometheus.yml, --web.enable-remote-write-receiver, --storage.tsdb.retention.time=2d]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./infra/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    networks: [telemetry]
+    mem_limit: 512m
+  loki:
+    image: grafana/loki:3.5.7
+    command: [-config.file=/etc/loki/config.yaml]
+    ports: ["127.0.0.1:3100:3100"]
+    volumes:
+      - ./infra/loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    networks: [telemetry]
+    mem_limit: 512m
+  tempo:
+    image: grafana/tempo:2.9.0
+    command: [-config.file=/etc/tempo/config.yaml]
+    ports: ["127.0.0.1:3200:3200"]
+    volumes:
+      - ./infra/tempo/config.yaml:/etc/tempo/config.yaml:ro
+      - tempo-data:/var/tempo
+    networks: [telemetry]
+    mem_limit: 512m
+  grafana:
+    image: grafana/grafana:12.2.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-traceroot-local}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3300}:3000"]
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks: [telemetry]
+    mem_limit: 384m
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: traceroot
+      POSTGRES_USER: traceroot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-traceroot-local-db}
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    networks: [application]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U traceroot -d traceroot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 384m
+  executor:
+    image: traceroot/executor:0.2.0
+    build:
+      context: .
+      dockerfile: executor/Dockerfile
+    environment:
+      LAB_API_KEY: ${LAB_API_KEY:-traceroot-local-lab}
+    volumes:
+      - ./.runtime/control:/lab/control
+      - executor-data:/data
+    networks: [lab, application]
+    mem_limit: 256m
+  backend:
+    image: traceroot/backend:0.2.0
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://traceroot:${POSTGRES_PASSWORD:-traceroot-local-db}@postgres:5432/traceroot
+      LLM_MODE: ${LLM_MODE:-ollama}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5-coder:14b}
+      TRACEROOT_API_KEY: ${TRACEROOT_API_KEY:-traceroot-local-api}
+      LAB_API_KEY: ${LAB_API_KEY:-traceroot-local-lab}
+      TELEGRAM_MODE: ${TELEGRAM_MODE:-local}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_USER_ID: ${TELEGRAM_USER_ID:-local-operator}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-local-chat}
+      JIRA_MODE: ${JIRA_MODE:-local}
+      JIRA_URL: ${JIRA_URL:-}
+      JIRA_EMAIL: ${JIRA_EMAIL:-}
+      JIRA_API_TOKEN: ${JIRA_API_TOKEN:-}
+      JIRA_PROJECT: ${JIRA_PROJECT:-}
+      JIRA_ISSUE_TYPE: ${JIRA_ISSUE_TYPE:-Task}
+      JIRA_TRANSITIONS: ${JIRA_TRANSITIONS:-{}}
+      JIRA_STATUS_MAP: ${JIRA_STATUS_MAP:-{}}
+      ALLOW_EXTERNAL_WRITES: ${ALLOW_EXTERNAL_WRITES:-false}
+      DETECTOR_ENABLED: ${DETECTOR_ENABLED:-true}
+      OBSERVATION_SECONDS: ${OBSERVATION_SECONDS:-75}
+      MAX_INVESTIGATION_SECONDS: ${MAX_INVESTIGATION_SECONDS:-180}
+      MAX_TOOL_CALLS: ${MAX_TOOL_CALLS:-12}
+      MAX_LOG_LINES: ${MAX_LOG_LINES:-12}
+      MAX_TRACE_RESULTS: ${MAX_TRACE_RESULTS:-3}
+      MAX_CONTEXT_CHARS: ${MAX_CONTEXT_CHARS:-18000}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-1800}
+      APPROVAL_TTL_SECONDS: ${APPROVAL_TTL_SECONDS:-600}
+      RECOVERY_MIN_REQUESTS: ${RECOVERY_MIN_REQUESTS:-10}
+      RECOVERY_MAX_ERROR_RATE: ${RECOVERY_MAX_ERROR_RATE:-0.05}
+      RECOVERY_MAX_P95_SECONDS: ${RECOVERY_MAX_P95_SECONDS:-0.5}
+      INPUT_PRICE_PER_MILLION: ${INPUT_PRICE_PER_MILLION:-0}
+      OUTPUT_PRICE_PER_MILLION: ${OUTPUT_PRICE_PER_MILLION:-0}
+    ports: ["127.0.0.1:18000:8000"]
+    networks: [application, telemetry]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 768m
+  frontend:
+    image: traceroot/frontend:0.2.0
+    build:
+      context: frontend
+    ports: ["127.0.0.1:5180:80"]
+    networks: [application]
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 128m
+  ollama:
+    image: ollama/ollama:0.12.6
+    profiles: [ollama-cpu]
+    volumes: ["ollama-data:/root/.ollama"]
+    networks: [application]
+    mem_limit: 12g
+networks:
+  application:
+  lab:
+  telemetry:
+volumes:
+  logs:
+  alloy-data:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  grafana-data:
+  postgres-data:
+  executor-data:
+  ollama-data:

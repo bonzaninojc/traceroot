@@ -1,0 +1,10 @@
+groups:
+  - name: lab-degradation
+    rules:
+      - alert: OrdersHighErrorRate
+        expr: (sum(rate(http_server_requests_seconds_count{service="orders",uri="/orders",status=~"5.."}[1m])) / clamp_min(sum(rate(http_server_requests_seconds_count{service="orders",uri="/orders"}[1m])), 0.001) > 0.2) and (sum(increase(http_server_requests_seconds_count{service="orders",uri="/orders"}[1m])) >= 10)
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pedidos apresenta mais de 20% de erros; investigar dependências."
